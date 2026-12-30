@@ -193,7 +193,8 @@ fn start_source_cabinet(root: &std::path::Path, cabinet: &std::path::Path, url: 
         format!("\"{}\" --dev --no-exit --override {name}@LOCAL={url}", manifest.display());
     let electron = Command::new(pnpm)
         .current_dir(cabinet)
-        .args(["exec", "electron", "."])
+        // Devtools on :9333, to read the game's console from outside.
+        .args(["exec", "electron", "--remote-debugging-port=9333", "."])
         .env("RCADE_CABINET_ARGS", cabinet_args)
         .stdin(Stdio::null())
         .spawn();
